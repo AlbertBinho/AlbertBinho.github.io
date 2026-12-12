@@ -3859,3 +3859,114 @@ body::before {
     }
 }
 
+
+/* ==========================================
+   FUNDO TECNOLOGICO DEFINITIVO
+   ========================================== */
+
+html {
+    min-height: 100%;
+    background: #030914 !important;
+    position: relative;
+}
+
+body {
+    position: relative !important;
+    z-index: 1 !important;
+    isolation: auto !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Remove as camadas antigas conflitantes */
+body::before,
+body::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Circuitos fixos atrás de todo o conteúdo */
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .85;
+
+    background-image:
+        radial-gradient(circle, rgba(0,220,255,.85) 2px, transparent 3px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='700' viewBox='0 0 900 700'%3E%3Cg fill='none' stroke='%2300cfff' stroke-width='2' stroke-opacity='.65'%3E%3Cpath d='M0 80H100V150H190V230H300 M0 300H80V360H170V430H260 M0 570H120V500H210V440H310 M900 100H800V170H710V250H600 M900 330H820V390H730V460H640 M900 600H780V520H690V460H590 M180 0V80H250V150H330 M700 700V620H630V550H550'/%3E%3Cpath d='M100 150V220H150 M800 170V240H750 M120 500V430H170 M780 520V450H730 M450 0V90H510V150 M450 700V610H390V550'/%3E%3C/g%3E%3Cg fill='none' stroke='%2300f0d0' stroke-width='2.5' stroke-opacity='.7'%3E%3Crect x='90' y='245' width='120' height='75' rx='8'/%3E%3Cpath d='M115 270H185M115 290H165M150 320V345H190'/%3E%3Ccircle cx='150' cy='282' r='12'/%3E%3Crect x='700' y='275' width='115' height='85' rx='8'/%3E%3Cpath d='M720 300H795M720 320H780M720 340H760'/%3E%3Ccircle cx='450' cy='350' r='70' stroke='%237b9cff'/%3E%3Ccircle cx='450' cy='350' r='42' stroke='%237b9cff'/%3E%3Cpath d='M450 280V420M380 350H520M400 300L500 400M500 300L400 400' stroke='%237b9cff'/%3E%3C/g%3E%3Cg fill='%2300eaff'%3E%3Ccircle cx='100' cy='150' r='5'/%3E%3Ccircle cx='190' cy='230' r='5'/%3E%3Ccircle cx='800' cy='170' r='5'/%3E%3Ccircle cx='710' cy='250' r='5'/%3E%3Ccircle cx='120' cy='500' r='5'/%3E%3Ccircle cx='780' cy='520' r='5'/%3E%3Ccircle cx='250' cy='150' r='5'/%3E%3Ccircle cx='630' cy='550' r='5'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 180px 180px, 900px 700px;
+    background-repeat: repeat, repeat;
+    background-position: 0 0, center center;
+
+    animation: circuitFlow 35s linear infinite;
+}
+
+/* Reflexo luminoso em movimento */
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 25%,
+            rgba(0,190,255,.035) 42%,
+            rgba(0,230,220,.13) 50%,
+            rgba(0,190,255,.035) 58%,
+            transparent 75%
+        );
+
+    background-size: 250% 250%;
+    animation: circuitLight 12s linear infinite;
+}
+
+/* O conteúdo permanece acima dos efeitos */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes circuitFlow {
+    from {
+        background-position: 0 0, center 0;
+    }
+    to {
+        background-position: 180px 180px, center 700px;
+    }
+}
+
+@keyframes circuitLight {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: -100% 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    html::before {
+        opacity: .48;
+        background-size: 140px 140px, 650px 520px;
+    }
+
+    html::after {
+        opacity: .6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html::before,
+    html::after {
+        animation: none !important;
+    }
+}
+
