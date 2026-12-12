@@ -1642,70 +1642,320 @@ function setupLanguage() {
        ===================================================== */
 
     function setupParticles() {
-        if (
-            typeof window.particlesJS !== "function" ||
-            !$("#particles-js")
-        ) return;
+        const container = $("#particles-js");
+        if (!container) return;
 
-        try {
-            window.particlesJS("particles-js", {
-                particles: {
-                    number: {
-                        value: 35,
-                        density: {
-                            enable: true,
-                            value_area: 900
-                        }
-                    },
-                    color: {
-                        value: ["#69a7ff", "#a78bfa", "#45dfc1"]
-                    },
-                    shape: {
-                        type: "circle"
-                    },
-                    opacity: {
-                        value: 0.35,
-                        random: true
-                    },
-                    size: {
-                        value: 3,
-                        random: true
-                    },
-                    line_linked: {
-                        enable: true,
-                        distance: 150,
-                        color: "#69a7ff",
-                        opacity: 0.15,
-                        width: 1
-                    },
-                    move: {
-                        enable: true,
-                        speed: 1.2,
-                        direction: "none",
-                        random: false,
-                        straight: false,
-                        out_mode: "out"
-                    }
-                },
-                interactivity: {
-                    detect_on: "canvas",
-                    events: {
-                        onhover: {
-                            enable: false
-                        },
-                        onclick: {
-                            enable: false
-                        },
-                        resize: true
-                    }
-                },
-                retina_detect: true
-            });
-        } catch (error) {
-            console.warn("Não foi possível iniciar as partículas:", error);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const canvas = document.createElement("canvas");
+        canvas.className = "technology-background";
+        canvas.setAttribute("aria-hidden", "true");
+        container.replaceChildren(canvas);
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let frame = 0;
+        let animationId = null;
+        let nodes = [];
+        let pulses = [];
+        let lastTime = 0;
+
+        const symbols = [
+            { label: "ARTIFICIAL INTELLIGENCE", icon: "brain" },
+            { label: "PROGRAMMING", icon: "code" },
+            { label: "CLOUD COMPUTING", icon: "cloud" },
+            { label: "DATABASE", icon: "database" },
+            { label: "NETWORK SYSTEM", icon: "network" },
+            { label: "COMPUTER SCIENCE", icon: "computer" },
+            { label: "AUTOMATION", icon: "chip" },
+            { label: "CYBER TECHNOLOGY", icon: "shield" }
+        ];
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = width < 700 ? 5 : 9;
+
+            nodes = symbols.slice(0, count).map((item, index) => ({
+                ...item,
+                x: width * (0.08 + Math.random() * 0.84),
+                y: height * (0.08 + Math.random() * 0.84),
+                vx: (Math.random() - 0.5) * 0.12,
+                vy: (Math.random() - 0.5) * 0.12,
+                phase: index * 1.7,
+                size: width < 700 ? 0.72 : 1
+            }));
+
+            pulses = Array.from({ length: 14 }, (_, i) => ({
+                from: i % nodes.length,
+                to: (i + 1) % nodes.length,
+                progress: Math.random(),
+                speed: 0.0015 + Math.random() * 0.002
+            }));
         }
-    }
 
+        function line(x1, y1, x2, y2) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+
+        function drawIcon(type, x, y, size) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(size, size);
+            ctx.strokeStyle = "rgba(105,167,255,.75)";
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+
+            if (type === "computer") {
+                ctx.strokeRect(-19, -14, 38, 25);
+                line(-7, 17, 7, 17);
+                line(0, 11, 0, 17);
+                line(-13, 6, 13, 6);
+            }
+
+            if (type === "chip") {
+                ctx.strokeRect(-12, -12, 24, 24);
+                ctx.strokeRect(-6, -6, 12, 12);
+                for (let i = -8; i <= 8; i += 8) {
+                    line(i, -19, i, -12);
+                    line(i, 12, i, 19);
+                    line(-19, i, -12, i);
+                    line(12, i, 19, i);
+                }
+            }
+
+            if (type === "code") {
+                line(-5, -14, -16, 0);
+                line(-16, 0, -5, 14);
+                line(5, -14, 16, 0);
+                line(16, 0, 5, 14);
+                line(3, -18, -3, 18);
+            }
+
+            if (type === "database") {
+                ctx.beginPath();
+                ctx.ellipse(0, -11, 15, 6, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                line(-15, -11, -15, 13);
+                line(15, -11, 15, 13);
+                ctx.beginPath();
+                ctx.ellipse(0, 13, 15, 6, 0, 0, Math.PI);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 15, 6, 0, 0, Math.PI);
+                ctx.stroke();
+            }
+
+            if (type === "cloud") {
+                ctx.beginPath();
+                ctx.arc(-7, 2, 9, Math.PI * 0.7, Math.PI * 1.5);
+                ctx.arc(2, -5, 12, Math.PI, Math.PI * 1.9);
+                ctx.arc(12, 2, 8, Math.PI * 1.5, Math.PI * 0.5);
+                line(12, 10, -7, 10);
+                ctx.stroke();
+                line(0, -2, 0, 7);
+                line(-4, 3, 0, 7);
+                line(4, 3, 0, 7);
+            }
+
+            if (type === "brain" || type === "network") {
+                const points = [
+                    [-12, -7], [0, -14], [12, -7],
+                    [-14, 8], [0, 0], [14, 8], [0, 15]
+                ];
+
+                [[0,1],[1,2],[0,3],[0,4],[1,4],[2,4],[2,5],[3,4],[4,5],[3,6],[4,6],[5,6]]
+                    .forEach(([a,b]) => line(
+                        points[a][0], points[a][1],
+                        points[b][0], points[b][1]
+                    ));
+
+                points.forEach(([px, py]) => {
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = "#69a7ff";
+                    ctx.fill();
+                });
+            }
+
+            if (type === "shield") {
+                ctx.beginPath();
+                ctx.moveTo(0, -18);
+                ctx.lineTo(15, -11);
+                ctx.lineTo(13, 6);
+                ctx.lineTo(0, 18);
+                ctx.lineTo(-13, 6);
+                ctx.lineTo(-15, -11);
+                ctx.closePath();
+                ctx.stroke();
+                line(-7, 0, -1, 6);
+                line(-1, 6, 8, -5);
+            }
+
+            ctx.restore();
+        }
+
+        function drawNode(node, time) {
+            const bob = Math.sin(time * 0.0007 + node.phase) * 7;
+            const x = node.x;
+            const y = node.y + bob;
+            const scale = node.size;
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            ctx.fillStyle = "rgba(8,19,34,.76)";
+            ctx.strokeStyle = "rgba(105,167,255,.22)";
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+            ctx.roundRect(-65 * scale, -54 * scale, 130 * scale, 108 * scale, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(69,223,193,.28)";
+            line(-50 * scale, 31 * scale, 50 * scale, 31 * scale);
+
+            drawIcon(node.icon, 0, -8 * scale, scale);
+
+            ctx.fillStyle = "rgba(174,199,230,.72)";
+            ctx.font = "600 " + (width < 700 ? 7 : 8) + "px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText(node.label, 0, 43 * scale);
+
+            ctx.restore();
+        }
+
+        function draw(time) {
+            ctx.clearRect(0, 0, width, height);
+
+            const gridSize = 48;
+            ctx.strokeStyle = "rgba(105,167,255,.035)";
+            ctx.lineWidth = 1;
+
+            for (let x = 0; x < width; x += gridSize) {
+                line(x, 0, x, height);
+            }
+
+            for (let y = 0; y < height; y += gridSize) {
+                line(0, y, width, y);
+            }
+
+            nodes.forEach(node => {
+                node.x += node.vx;
+                node.y += node.vy;
+
+                if (node.x < 75 || node.x > width - 75) node.vx *= -1;
+                if (node.y < 65 || node.y > height - 65) node.vy *= -1;
+            });
+
+            ctx.strokeStyle = "rgba(105,167,255,.16)";
+            ctx.lineWidth = 1;
+
+            nodes.forEach((node, i) => {
+                nodes.slice(i + 1).forEach(other => {
+                    const dx = other.x - node.x;
+                    const dy = other.y - node.y;
+                    const distance = Math.hypot(dx, dy);
+
+                    if (distance < Math.min(width * 0.42, 430)) {
+                        ctx.globalAlpha = 1 - distance / Math.min(width * 0.42, 430);
+                        line(node.x, node.y, other.x, other.y);
+                    }
+                });
+            });
+
+            ctx.globalAlpha = 1;
+
+            pulses.forEach(pulse => {
+                const a = nodes[pulse.from];
+                const b = nodes[pulse.to];
+                if (!a || !b) return;
+
+                pulse.progress += pulse.speed;
+                if (pulse.progress > 1) pulse.progress = 0;
+
+                const px = a.x + (b.x - a.x) * pulse.progress;
+                const py = a.y + (b.y - a.y) * pulse.progress;
+
+                ctx.beginPath();
+                ctx.arc(px, py, 2, 0, Math.PI * 2);
+                ctx.fillStyle = "#45dfc1";
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = "#45dfc1";
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+
+            nodes.forEach(node => drawNode(node, time));
+
+            ctx.fillStyle = "rgba(69,223,193,.35)";
+            nodes.forEach(node => {
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        function animate(time) {
+            if (document.hidden) {
+                animationId = null;
+                return;
+            }
+
+            if (time - lastTime > 30) {
+                draw(time);
+                lastTime = time;
+            }
+
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function start() {
+            if (reducedMotion || animationId !== null || document.hidden) return;
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function stop() {
+            if (animationId !== null) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        }
+
+        resize();
+
+        if (reducedMotion) {
+            draw(0);
+        } else {
+            start();
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) stop();
+                else start();
+            });
+        }
+
+        window.addEventListener("resize", () => {
+            resize();
+            if (reducedMotion) draw(0);
+        });
+    }
     /* =====================================================
        CURSOR PERSONALIZADO
        ===================================================== */

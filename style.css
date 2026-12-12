@@ -3563,3 +3563,299 @@ button {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* FUNDO TECNOLÓGICO INTEGRADO AO BODY */
+html {
+    min-height: 100%;
+    background: #050b16;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 130, 180, .17), transparent 38%),
+        radial-gradient(ellipse at 85% 35%, rgba(40, 75, 180, .16), transparent 40%),
+        radial-gradient(ellipse at 50% 90%, rgba(0, 180, 150, .10), transparent 45%),
+        linear-gradient(135deg, #050b16 0%, #081426 48%, #050b16 100%);
+}
+
+/* CAMADA VISUAL: CIRCUITOS E CONEXÕES */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .72;
+    background-image:
+        linear-gradient(rgba(65, 160, 220, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65, 160, 220, .045) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='700' viewBox='0 0 900 700'%3E%3Cg fill='none' stroke='%233b9bd0' stroke-opacity='.30' stroke-width='1.4'%3E%3Cpath d='M0 100H120V180H230V130H340 M900 180H780V260H690V210H590 M0 480H140V390H240V440H330 M900 520H790V430H700V480H590 M450 0V90H520V160H610 M390 700V600H320V530H250'/%3E%3Cpath d='M0 220H70V280H170V330H260 M900 300H820V350H730V390H640 M100 700V620H170V570H250 M800 0V80H730V140H650'/%3E%3C/g%3E%3Cg fill='%2345dfc1' fill-opacity='.65'%3E%3Ccircle cx='120' cy='180' r='3'/%3E%3Ccircle cx='230' cy='130' r='3'/%3E%3Ccircle cx='780' cy='260' r='3'/%3E%3Ccircle cx='690' cy='210' r='3'/%3E%3Ccircle cx='140' cy='390' r='3'/%3E%3Ccircle cx='240' cy='440' r='3'/%3E%3Ccircle cx='790' cy='430' r='3'/%3E%3Ccircle cx='700' cy='480' r='3'/%3E%3Ccircle cx='520' cy='160' r='3'/%3E%3Ccircle cx='320' cy='530' r='3'/%3E%3C/g%3E%3Cg fill='%2374b9e8' fill-opacity='.20' font-family='monospace' font-size='13'%3E%3Ctext x='35' y='65'%3E01001011%3C/text%3E%3Ctext x='700' y='95'%3EAI / SYSTEM%3C/text%3E%3Ctext x='45' y='570'%3E%7B CODE %7D%3C/text%3E%3Ctext x='710' y='640'%3EDATABASE_01%3C/text%3E%3Ctext x='380' y='350'%3E%3C / NETWORK %3E%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size: 48px 48px, 48px 48px, 900px 700px;
+    background-position: 0 0, 0 0, center center;
+    background-repeat: repeat, repeat, repeat;
+    animation: technologyBackgroundMove 55s linear infinite;
+}
+
+/* ELEMENTOS DE ILUMINAÇÃO DIGITAL */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 32%, rgba(35, 180, 220, .12), transparent 20%),
+        radial-gradient(circle at 88% 72%, rgba(40, 220, 180, .10), transparent 22%),
+        linear-gradient(115deg, transparent 35%, rgba(50, 150, 220, .035) 50%, transparent 65%);
+    background-size: 100% 100%;
+    animation: technologyLightPulse 9s ease-in-out infinite alternate;
+}
+
+#particles-js {
+    display: none !important;
+}
+
+@keyframes technologyBackgroundMove {
+    from {
+        background-position: 0 0, 0 0, center center;
+    }
+    to {
+        background-position: 48px 48px, 48px 48px, center 700px;
+    }
+}
+
+@keyframes technologyLightPulse {
+    from {
+        opacity: .45;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 700px) {
+    body::after {
+        opacity: .42;
+        background-size: 36px 36px, 36px 36px, 650px 520px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after,
+    body::before {
+        animation: none !important;
+    }
+}
+/* FUNDO TECNOLOGICO VISIVEL */
+html {
+    min-height: 100%;
+    background-color: #050b16 !important;
+}
+
+body {
+    min-height: 100vh !important;
+    background-color: #050b16 !important;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 145, 255, 0.20), transparent 40%),
+        radial-gradient(ellipse at 85% 65%, rgba(0, 255, 190, 0.12), transparent 38%),
+        linear-gradient(rgba(0, 190, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 190, 255, 0.055) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2300aaff' stroke-opacity='.32' stroke-width='1.5'%3E%3Cpath d='M0 100H120V180H220V250H330 M600 400H490V330H410V260H330 M80 600V490H170V420H260V350 M600 80H510V150H440V210H370'/%3E%3Cpath d='M0 300H90V260H150 M600 180H540V230H480 M300 0V80H350V130H400'/%3E%3C/g%3E%3Cg fill='%2300d9ff' fill-opacity='.65'%3E%3Ccircle cx='120' cy='100' r='4'/%3E%3Ccircle cx='220' cy='180' r='4'/%3E%3Ccircle cx='330' cy='250' r='4'/%3E%3Ccircle cx='490' cy='400' r='4'/%3E%3Ccircle cx='410' cy='330' r='4'/%3E%3Ccircle cx='170' cy='490' r='4'/%3E%3Ccircle cx='260' cy='420' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, 40px 40px, 40px 40px, 600px 600px;
+    background-position: center, center, center, center, center;
+    background-attachment: fixed;
+    background-repeat: no-repeat, no-repeat, repeat, repeat, repeat;
+}
+
+/* MANTEM O FUNDO ANTIGO DE PARTICULAS OCULTO */
+#particles-js {
+    display: none !important;
+}
+
+
+/* ==========================================
+   CENARIO TECNOLOGICO AVANCADO
+   ========================================== */
+
+html {
+    background-color: #050b16 !important;
+}
+
+body {
+    background-color: #050b16 !important;
+    background-image:
+        radial-gradient(ellipse at 15% 15%, rgba(0, 153, 255, .20), transparent 38%),
+        radial-gradient(ellipse at 85% 35%, rgba(0, 255, 200, .13), transparent 35%),
+        radial-gradient(ellipse at 50% 90%, rgba(45, 75, 200, .16), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='800' viewBox='0 0 1000 800'%3E%3Cg fill='none' stroke='%2300baff' stroke-width='1.5' stroke-opacity='.42'%3E%3Cpath d='M0 120H100V180H180V240H280 M1000 150H900V220H820V280H720 M0 550H100V480H200V420H300 M1000 570H900V500H800V440H700 M400 0V80H470V150H540 M600 800V700H530V630H460'/%3E%3Cpath d='M0 320H70V370H150V410H230 M1000 350H920V400H840V450H760 M180 0V60H250V120H320 M820 800V730H750V670H680'/%3E%3C/g%3E%3Cg fill='none' stroke='%2300e5d0' stroke-width='2' stroke-opacity='.48'%3E%3Crect x='105' y='230' width='100' height='65' rx='5'/%3E%3Cpath d='M155 295V310H125M130 310H180M135 245H175V275H135Z'/%3E%3Ccircle cx='155' cy='260' r='9'/%3E%3Cpath d='M800 100L845 115V150Q845 185 800 205Q755 185 755 150V115Z'/%3E%3Cpath d='M780 150L795 165L823 135'/%3E%3Cpath d='M780 550Q780 535 830 535Q880 535 880 550V640Q880 655 830 655Q780 655 780 640Z'/%3E%3Cpath d='M780 550Q780 565 830 565Q880 565 880 550M780 595Q780 610 830 610Q880 610 880 595'/%3E%3Cpath d='M430 500Q430 470 465 470Q480 420 530 445Q565 415 590 455Q630 450 630 485Q630 510 600 510H465Q430 510 430 500Z'/%3E%3Cpath d='M465 490L485 475L505 490L525 475L545 490L565 475L585 490'/%3E%3C/g%3E%3Cg fill='none' stroke='%237a9dff' stroke-width='1.5' stroke-opacity='.55'%3E%3Ccircle cx='500' cy='220' r='65'/%3E%3Ccircle cx='500' cy='220' r='43'/%3E%3Cpath d='M500 155V285M435 220H565M455 175L545 265M545 175L455 265'/%3E%3Ccircle cx='500' cy='220' r='12'/%3E%3Cpath d='M700 220L730 190L760 220L730 250Z M730 190V160M700 220H670M760 220H790M730 250V280'/%3E%3Cpath d='M250 650L280 620L310 650L340 620L370 650M280 620V590M340 620V590'/%3E%3C/g%3E%3Cg fill='%2300d9ff' fill-opacity='.8'%3E%3Ccircle cx='100' cy='180' r='4'/%3E%3Ccircle cx='180' cy='240' r='4'/%3E%3Ccircle cx='900' cy='220' r='4'/%3E%3Ccircle cx='820' cy='280' r='4'/%3E%3Ccircle cx='100' cy='480' r='4'/%3E%3Ccircle cx='200' cy='420' r='4'/%3E%3Ccircle cx='900' cy='500' r='4'/%3E%3Ccircle cx='800' cy='440' r='4'/%3E%3C/g%3E%3Cg fill='%2375dfff' fill-opacity='.55' font-family='monospace' font-size='13'%3E%3Ctext x='55' y='90'%3E%3CCOMPUTER_SYSTEM%3E%3C/text%3E%3Ctext x='730' y='80'%3ECYBER_SECURITY%3C/text%3E%3Ctext x='65' y='700'%3E%7B PROGRAMMING %7D%3C/text%3E%3Ctext x='720' y='720'%3EDATABASE_NODE_01%3C/text%3E%3Ctext x='420' y='330'%3EAI_NEURAL_NETWORK%3C/text%3E%3Ctext x='410' y='570'%3E%3C CLOUD_COMPUTING %3E%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-size:
+        auto,
+        auto,
+        auto,
+        1000px 800px;
+    background-position: center, center, center, center;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: fixed;
+}
+
+/* MOVIMENTO E ILUMINACAO DO CENARIO */
+@keyframes digitalGlow {
+    0%, 100% {
+        background-color: rgba(0, 170, 255, .015);
+    }
+    50% {
+        background-color: rgba(0, 220, 210, .045);
+    }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(115deg, transparent 35%, rgba(0, 180, 255, .07) 50%, transparent 65%);
+    background-size: 250% 250%;
+    animation: technologyBackgroundMove 18s linear infinite;
+}
+
+@keyframes technologyBackgroundMove {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 100%; }
+}
+
+/* ==========================================
+   RESTAURACAO DAS IMAGENS DOS PROJETOS
+   ========================================== */
+
+.project-image {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    padding: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+}
+
+.project-image img,
+.project-card img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.02);
+}
+
+@media (max-width: 520px) {
+    .project-image {
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none !important;
+    }
+}
+
+
+/* ===== FUNDO TECNOLOGICO - NOVA VERSAO ===== */
+html, body {
+    background-color: #030914 !important;
+}
+
+body {
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 145, 255, .22), transparent 42%),
+        radial-gradient(ellipse at 85% 35%, rgba(0, 230, 210, .15), transparent 40%),
+        radial-gradient(ellipse at 50% 85%, rgba(55, 85, 220, .16), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000' viewBox='0 0 1400 1000'%3E%3Cg fill='none' stroke='%2300bfff' stroke-width='2' stroke-opacity='.48'%3E%3Cpath d='M0 120H100V180H180V250H300 M1400 160H1300V230H1210V300H1100 M0 700H120V620H220V550H340 M1400 720H1280V640H1180V560H1060 M350 0V100H430V180H520 M1050 1000V900H970V820H880'/%3E%3Cpath d='M0 400H90V450H180V500H270 M1400 420H1310V470H1220V520H1130 M650 0V90H720V160 M750 1000V900H680V830'/%3E%3C/g%3E%3Cg fill='none' stroke='%2300e5dc' stroke-width='3' stroke-opacity='.62'%3E%3Crect x='100' y='280' width='190' height='120' rx='12'/%3E%3Cpath d='M145 420H245M195 400V420M120 305H270V375H120Z'/%3E%3Cpath d='M145 340L170 320L195 350L220 325L245 345'/%3E%3Crect x='1130' y='300' width='150' height='105' rx='10'/%3E%3Cpath d='M1150 325H1260M1150 350H1260M1150 375H1220'/%3E%3Cpath d='M1130 300L1205 255L1280 300'/%3E%3Cpath d='M800 130Q800 100 840 100Q860 45 915 75Q960 35 990 85Q1040 80 1040 125Q1040 160 1000 160H840Q800 160 800 130Z'/%3E%3Cpath d='M870 125L890 105L910 125L930 105L950 125L970 105'/%3E%3Cpath d='M1040 600L1110 625V690Q1110 755 1040 790Q970 755 970 690V625Z'/%3E%3Cpath d='M1005 690L1030 715L1078 660'/%3E%3Cpath d='M180 750Q180 720 230 720Q280 720 280 750V850Q280 880 230 880Q180 880 180 850Z'/%3E%3Cpath d='M180 750Q180 780 230 780Q280 780 280 750M180 800Q180 830 230 830Q280 830 280 800'/%3E%3C/g%3E%3Cg fill='none' stroke='%237b9cff' stroke-width='2.5' stroke-opacity='.62'%3E%3Ccircle cx='700' cy='450' r='105'/%3E%3Ccircle cx='700' cy='450' r='65'/%3E%3Cpath d='M700 345V555M595 450H805M625 375L775 525M775 375L625 525'/%3E%3Ccircle cx='700' cy='450' r='18'/%3E%3Ccircle cx='700' cy='345' r='8'/%3E%3Ccircle cx='805' cy='450' r='8'/%3E%3Ccircle cx='700' cy='555' r='8'/%3E%3Ccircle cx='595' cy='450' r='8'/%3E%3Cpath d='M440 700L475 665L510 700L545 665L580 700L615 665L650 700M475 665V625M545 665V625M615 665V625'/%3E%3Cpath d='M900 820L935 785L970 820L1005 785L1040 820M935 785V745M1005 785V745'/%3E%3C/g%3E%3Cg fill='%2300dfff' fill-opacity='.9'%3E%3Ccircle cx='100' cy='180' r='6'/%3E%3Ccircle cx='180' cy='250' r='6'/%3E%3Ccircle cx='1300' cy='230' r='6'/%3E%3Ccircle cx='1210' cy='300' r='6'/%3E%3Ccircle cx='120' cy='620' r='6'/%3E%3Ccircle cx='220' cy='550' r='6'/%3E%3Ccircle cx='1280' cy='640' r='6'/%3E%3Ccircle cx='1180' cy='560' r='6'/%3E%3C/g%3E%3Cg fill='%2375dfff' fill-opacity='.72' font-family='monospace' font-size='18'%3E%3Ctext x='80' y='230'%3E%3CCOMPUTER_SYSTEM%3E%3C/text%3E%3Ctext x='1080' y='250'%3ECYBER_SECURITY%3C/text%3E%3Ctext x='80' y='930'%3E%7B PROGRAMMING %7D%3C/text%3E%3Ctext x='1080' y='930'%3EDATABASE_NETWORK%3C/text%3E%3Ctext x='600' y='600'%3EAI_NEURAL_NETWORK%3C/text%3E%3Ctext x='800' y='190'%3ECLOUD_COMPUTING%3C/text%3E%3C/g%3E%3C/svg%3E");
+
+    background-size:
+        auto,
+        auto,
+        auto,
+        1400px 1000px;
+
+    background-position: center, center, center, center;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-attachment: fixed;
+}
+
+/* Movimento de luzes e pulsos digitais */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        linear-gradient(115deg,
+            transparent 35%,
+            rgba(0, 190, 255, .10) 48%,
+            rgba(0, 255, 220, .06) 52%,
+            transparent 65%);
+    background-size: 250% 250%;
+    animation: digitalPulseMove 12s linear infinite;
+}
+
+@keyframes digitalPulseMove {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 100%; }
+}
+
+/* Imagens dos projetos: proporcao original */
+.project-image {
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.project-image img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+.project-card:hover .project-image img {
+    transform: none !important;
+}
+
+@media (max-width: 520px) {
+    .project-image {
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none !important;
+    }
+}
+
